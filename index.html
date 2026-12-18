@@ -107,13 +107,15 @@ footer{background:#091512}
 @media(max-width:560px){.menu-section{padding:54px 0 100px}.menu-section .section-head{align-items:start;flex-direction:column;gap:6px;margin-bottom:18px}.category-nav{top:63px;padding:9px 0;margin-bottom:19px}.cat-pill{padding:8px 15px;min-height:40px;font-size:13px}.category-banner{height:150px;border-radius:14px;margin-bottom:16px}.items-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item-art{height:88px}.item-art:before{font-size:62px}.item-art .initial{font-size:43px}.item-info{padding:12px 11px}.item-info h4{font-size:15px;line-height:1.5}.item-info p{font-size:11px;min-height:39px;margin-bottom:9px}.price{font-size:14px}.price-row{align-items:stretch;flex-direction:column;gap:8px}.add-btn{width:100%;min-height:38px;font-size:12px}.size-btn{font-size:12px;padding:5px 10px}.quick-order-dock{bottom:10px;width:calc(100% - 20px);padding:8px 9px 8px 12px;border-radius:14px}.quick-order-dock .dock-icon{width:38px;height:38px}.quick-order-dock .dock-title{font-size:12px}.quick-order-dock .dock-meta{font-size:10px}.quick-order-dock .dock-total{font-size:12px}.quick-order-dock .dock-cta{padding:10px 11px;font-size:12px}body{padding-bottom:76px}}
 @media(max-width:370px){.items-grid{grid-template-columns:1fr}.item-art{height:105px}.item-info h4{font-size:17px}.item-info p{min-height:0}.price-row{flex-direction:row;align-items:center}.add-btn{width:auto}}
 
+/* Clean text-only menu cards */
+.item-art{display:none!important}.item-card{background:#fff;border:1px solid #dce5dc;border-radius:14px;box-shadow:0 5px 18px rgba(24,55,46,.05);overflow:hidden}.item-card:hover{transform:translateY(-2px);border-color:#c6a15c}.item-info{padding:17px 18px;min-height:142px;display:flex;flex-direction:column}.item-info h4{color:#183b33;font-size:18px;margin:0 0 8px}.item-info p{color:#718078;min-height:0;flex:1;margin:0 0 12px}.price-row{border-top:1px solid #edf0eb;padding-top:11px;align-items:center}.price{color:#986d25;font-size:16px;font-weight:900}.add-btn{border-radius:9px;padding:8px 13px}.lang-toggle{height:42px;min-width:48px;padding:0 12px;border:1px solid #d7a64a;border-radius:9px;background:#d7a64a;color:#172b26;font-weight:800}body.english{direction:ltr;font-family:Arial,sans-serif}body.english .navrow,body.english .section-head,body.english .category-title{direction:ltr}body.english .logo small{text-align:left}body.english .item-info{text-align:left}body.english .category-title{left:24px;right:24px}@media(max-width:640px){.item-info{padding:13px 12px;min-height:136px}.item-info h4{font-size:15px}.price-row{flex-direction:row;align-items:center}.add-btn{width:auto}}
 </style>
 </head>
 <body>
 <header class="header" id="header"><div class="wrap navrow">
 <a class="logo" href="#home">الركوه<small>AL-RAKWA COFFEE</small></a>
 <nav class="navlinks" id="navlinks"><a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#about">عننا</a><a href="#order">اطلب</a></nav>
-<div class="nav-actions"><a class="btn" href="https://wa.me/201559716173">اطلب على واتساب</a><button class="hamb" id="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button></div>
+<div class="nav-actions"><button class="lang-toggle" id="langToggle" type="button">EN</button><a class="btn" href="https://wa.me/201559716173">اطلب على واتساب</a><button class="hamb" id="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="hero" id="home"><img class="hero-bg" src="https://lh3.googleusercontent.com/grass-cs/AL4_8WheM_K-PoSQyaRgqP0pKuNRfS7lR6kyLXjLjcsl5JkJ0KrimwcCU7oFsEDTjPksdpB1dW6s8iOy3I5vkAsSGVwhbSCZ8u6lkBWIqgmFcWFjL7lIaaFkT9k8r-3BVu4tbPDX-u8=w1200" alt="واجهة كافيه الركوه بإضاءة ليلية ولافتة BEGINS WITH COFFEE" width="1600" height="1000" fetchpriority="high" onerror="this.style.display='none'">
@@ -199,23 +201,33 @@ renderMenu();renderCart();
 <script>
 /* Category filters: render one selected menu section at a time. */
 let rakwaActiveCategory = MENU[0]?.id || "";
+let rakwaLang=localStorage.getItem('rakwa-language')||'ar';
+function applyRakwaLanguage(){
+ const en=rakwaLang==='en';
+ document.documentElement.lang=rakwaLang;document.documentElement.dir=en?'ltr':'rtl';document.body.classList.toggle('english',en);
+ const t=document.getElementById('langToggle');if(t)t.textContent=en?'عربي':'EN';
+ const links=document.querySelectorAll('#navlinks a');if(links.length===4){links[0].textContent=en?'Menu':'المنيو';links[1].textContent=en?'Branches':'الفروع';links[2].textContent=en?'About':'عننا';links[3].textContent=en?'Order':'اطلب';}
+ const head=document.querySelector('#menu .section-head');if(head){head.querySelector('.eyebrow').textContent=en?'FIND YOUR FAVORITE':'اختار اللي بتحبه';head.querySelector('h2').textContent=en?'Our Menu':'المنيو';head.querySelector('.muted').textContent=en?'Everything you love, all in one place.':'كل اللي نفسك فيه… في مكان واحد.';}
+ const order=document.querySelector('.drawer-head h3');if(order)order.textContent=en?'Your Al-Rakwa Order':'طلبك من الركوه';
+ renderMenu();rakwaSyncDock();
+}
+
 function rakwaEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function itemCard(cat,it,i){
  const key=cat.id+'-'+i,selected=selections[key]||0;
- const priceText=it.sizes.length?it.sizes.map(s=>s.price).join(' / '):it.price===null?'السعر عند التأكيد':money(it.price);
- return `<article class="item-card" data-item="${key}">
- <div class="item-art" style="--cat-icon:'${cat.icon}'"><span class="initial">${rakwaEscape(it.ar.trim().charAt(0))}</span></div>
- <div class="item-info"><h4>${rakwaEscape(it.ar)}</h4><p>${rakwaEscape(it.desc||'اختيار من منيو الركوه')}</p>
- ${it.sizes.length?`<div class="sizes">${it.sizes.map((s,j)=>`<button class="size-btn ${j===selected?'active':''}" data-size="${j}" data-key="${key}">${rakwaEscape(s.label)} · ${money(s.price)}</button>`).join('')}</div>`:''}
- <div class="price-row"><span class="price">${priceText.includes('السعر عند التأكيد')?priceText:it.sizes.length?'من '+money(Math.min(...it.sizes.map(s=>s.price))):money(it.price)}</span><button class="add-btn" data-add="${key}" data-price="${it.sizes.length?it.sizes[selected].price:(it.price??'')}" data-size="${selected}">+ أضف للطلب</button></div></div></article>`;
+ const priceText=it.sizes.length?(rakwaLang==='en'?'From ':'من ')+money(Math.min(...it.sizes.map(s=>s.price))):it.price===null?(rakwaLang==='en'?'Price on request':'السعر عند التأكيد'):money(it.price);
+ const title=it.en||it.ar;
+ return `<article class="item-card" data-item="${key}"><div class="item-info"><h4>${rakwaEscape(title)}</h4><p>${rakwaEscape(it.desc||(rakwaLang==='en'?'A selection from Al-Rakwa menu':'اختيار من منيو الركوه'))}</p>
+ ${it.sizes.length?`<div class="sizes">${it.sizes.map((z,j)=>`<button class="size-btn ${j===selected?'active':''}" data-size="${j}" data-key="${key}">${rakwaEscape(z.label)} · ${money(z.price)}</button>`).join('')}</div>`:''}
+ <div class="price-row"><span class="price">${priceText}</span><button class="add-btn" data-add="${key}" data-price="${it.sizes.length?it.sizes[selected].price:(it.price??'')}" data-size="${selected}">${rakwaLang==='en'?'+ Add':' + أضف للطلب'}</button></div></div></article>`;
 }
 function renderMenu(){
  const nav=$('#categoryNav'),content=$('#menuContent');
  if(!MENU.length){content.innerHTML='<div class="category-empty">المنيو غير متاح حاليًا.</div>';return;}
  if(!MENU.some(c=>c.id===rakwaActiveCategory))rakwaActiveCategory=MENU[0].id;
- nav.innerHTML=MENU.map(c=>`<button type="button" class="cat-pill ${c.id===rakwaActiveCategory?'active':''}" data-filter="${rakwaEscape(c.id)}" aria-pressed="${c.id===rakwaActiveCategory}"><span>${c.icon}</span> ${rakwaEscape(c.ar)}</button>`).join('');
+ nav.innerHTML=MENU.map(c=>`<button type="button" class="cat-pill ${c.id===rakwaActiveCategory?'active':''}" data-filter="${rakwaEscape(c.id)}" aria-pressed="${c.id===rakwaActiveCategory}"><span>${c.icon}</span> ${rakwaEscape(rakwaLang==='en'?c.en:c.ar)}</button>`).join('');
  const cat=MENU.find(c=>c.id===rakwaActiveCategory);
- content.innerHTML=`<div class="menu-filter-hint"><span>بتتفرج دلوقتي على <strong>${rakwaEscape(cat.ar)}</strong></span><span>${cat.items.length} صنف</span></div>
+ content.innerHTML=`<div class="menu-filter-hint"><span>${rakwaLang==='en'?'Now viewing':'بتتفرج دلوقتي على'} <strong>${rakwaEscape(rakwaLang==='en'?cat.en:cat.ar)}</strong></span><span>${cat.items.length} ${rakwaLang==='en'?'items':'صنف'}</span></div>
  <section class="category-block" id="activeCategory">
  <div class="category-banner">${imgMarkup(cat.pageImage,'صورة من منيو '+cat.ar)}<div class="category-title"><h3>${cat.icon} ${rakwaEscape(cat.ar)}</h3><span class="latin">${rakwaEscape(cat.en)}</span></div></div>
  <div class="items-grid">${cat.items.map((it,i)=>itemCard(cat,it,i)).join('')}</div>
