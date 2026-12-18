@@ -247,7 +247,8 @@ function rakwaSyncDock(){
  dock.innerHTML=`<span class="dock-copy"><span class="dock-icon">🛍</span><span><span class="dock-title">${count?'طلبك جاهز للمراجعة':'ابدأ طلبك من الركوه'}</span><span class="dock-meta">${count?count+' صنف في السلة':'اختار من الأقسام وضيف اللي بتحبه'}</span></span></span><span class="dock-total">${count?money(subtotal):'المنيو'}</span><span class="dock-cta">${count?'راجع الطلب':'افتح السلة'} ←</span>`;
 }
 renderCart=function(){rakwaOriginalRenderCart();rakwaSyncDock();};
-renderMenu();
+document.getElementById('langToggle')?.addEventListener('click',()=>{rakwaLang=rakwaLang==='ar'?'en':'ar';localStorage.setItem('rakwa-language',rakwaLang);applyRakwaLanguage();renderCart();});
+applyRakwaLanguage();
 renderCart();
 </script>
 
